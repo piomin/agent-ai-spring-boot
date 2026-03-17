@@ -1,0 +1,30 @@
+apiVersion: skaffold/v4beta13
+kind: Config
+metadata:
+  name: agent-ai-spring-boot
+build:
+  local:
+    push: false
+  artifacts:
+    - image: agent-ai-spring-boot
+      docker:
+        dockerfile: Dockerfile
+manifests:
+  rawYaml:
+    - k8s/namespace.yaml
+    - k8s/postgres.yaml
+    - k8s/keycloak.yaml
+    - k8s/app.yaml
+deploy:
+  kubectl: {}
+portForward:
+  - resourceType: service
+    resourceName: agent-ai-spring-boot
+    namespace: agent-ai
+    port: 8080
+    localPort: 8080
+  - resourceType: service
+    resourceName: keycloak
+    namespace: agent-ai
+    port: 8080
+    localPort: 8081

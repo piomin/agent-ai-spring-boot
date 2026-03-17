@@ -1,0 +1,25 @@
+version: 2.1
+
+jobs:
+  verify:
+    docker:
+      - image: maven:3.9.11-eclipse-temurin-25
+    working_directory: ~/project
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - maven-v1-{{ checksum "pom.xml" }}
+            - maven-v1-
+      - run:
+          name: Verify
+          command: mvn -B -ntp clean verify
+      - save_cache:
+          key: maven-v1-{{ checksum "pom.xml" }}
+          paths:
+            - ~/.m2/repository
+
+workflows:
+  verify:
+    jobs:
+      - verify

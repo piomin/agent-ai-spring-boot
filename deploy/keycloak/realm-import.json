@@ -1,0 +1,40 @@
+{
+  "realm": "people-realm",
+  "enabled": true,
+  "displayName": "People Realm",
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "clients": [
+    {
+      "clientId": "people-api-client",
+      "name": "people-api-client",
+      "enabled": true,
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": true,
+      "redirectUris": [
+        "*"
+      ],
+      "webOrigins": [
+        "*"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "app-user",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "App",
+      "lastName": "User",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "app-user-password",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}

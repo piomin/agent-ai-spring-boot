@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: person-app-config
+  namespace: agent-ai-spring-boot
+  labels:
+    app.kubernetes.io/part-of: person-platform
+data:
+  POSTGRES_DB: persondb
+  POSTGRES_USER: person
+  SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/persondb
+  SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://keycloak:8080/realms/person-app
+  SPRING_JPA_HIBERNATE_DDL_AUTO: update
+  VITE_API_BASE_URL: http://localhost:8080/api/v1/persons
+  VITE_OIDC_AUTHORITY: http://localhost:8081/realms/person-app
+  VITE_OIDC_CLIENT_ID: person-ui
+  VITE_OIDC_REDIRECT_URI: http://localhost:8082/

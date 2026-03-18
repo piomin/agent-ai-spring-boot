@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - secrets.yaml
+  - postgres.yaml
+  - keycloak.yaml
+  - backend.yaml
+  - frontend.yaml
+configMapGenerator:
+  - name: keycloak-realm
+    files:
+      - person-app-realm.json=../infra/keycloak/person-app-realm.json
+generatorOptions:
+  disableNameSuffixHash: true

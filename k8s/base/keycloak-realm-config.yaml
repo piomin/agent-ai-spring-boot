@@ -1,0 +1,51 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: keycloak-realm-config
+  namespace: agent-ai-spring-boot
+  labels:
+    app.kubernetes.io/name: keycloak
+    app.kubernetes.io/part-of: person-platform
+data:
+  person-app-realm.json: |
+    {
+      "realm": "person-app",
+      "enabled": true,
+      "displayName": "Person App",
+      "registrationAllowed": false,
+      "resetPasswordAllowed": true,
+      "rememberMe": true,
+      "clients": [
+        {
+          "clientId": "person-ui",
+          "name": "Person UI",
+          "publicClient": true,
+          "protocol": "openid-connect",
+          "standardFlowEnabled": true,
+          "directAccessGrantsEnabled": false,
+          "redirectUris": [
+            "http://localhost:8082/*",
+            "http://127.0.0.1:8082/*"
+          ],
+          "webOrigins": [
+            "+"
+          ]
+        }
+      ],
+      "users": [
+        {
+          "username": "person-user",
+          "enabled": true,
+          "emailVerified": true,
+          "firstName": "Person",
+          "lastName": "User",
+          "credentials": [
+            {
+              "type": "password",
+              "value": "person-password",
+              "temporary": false
+            }
+          ]
+        }
+      ]
+    }

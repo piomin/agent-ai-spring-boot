@@ -1,0 +1,44 @@
+apiVersion: skaffold/v4beta13
+kind: Config
+metadata:
+  name: agent-ai-spring-boot
+build:
+  local:
+    push: false
+  artifacts:
+    - image: backend
+      context: .
+      docker:
+        dockerfile: Dockerfile
+    - image: frontend
+      context: ./frontend
+      docker:
+        dockerfile: Dockerfile
+        buildArgs:
+          VITE_API_BASE_URL: http://localhost:8080/api/v1
+          VITE_OIDC_AUTHORITY: http://localhost:9090/realms/person-app
+          VITE_OIDC_CLIENT_ID: person-frontend
+          VITE_OIDC_SCOPE: openid profile email
+manifests:
+  kustomize:
+    paths:
+      - k8s
+deploy:
+  kubectl: {}
+portForward:
+  - resourceType: service
+    resourceName: backend
+    port: 8080
+    localPort: 8080
+  - resourceType: service
+    resourceName: frontend
+    port: 80
+    localPort: 8081
+  - resourceType: service
+    resourceName: keycloak
+    port: 8080
+    localPort: 9090
+  - resourceType: service
+    resourceName: postgres
+    port: 5432
+    localPort: 5432

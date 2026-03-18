@@ -14,6 +14,11 @@ When solving problems:
 2. Extend existing skills
 3. Do not bypass them
 
+## Agents
+
+Load all agents from `.codex/agents/`.
+Spawn subagent accurate for a given technology. 
+
 ## Project General Instructions
 
 - Always use the latest versions of dependencies.

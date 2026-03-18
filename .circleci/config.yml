@@ -1,0 +1,45 @@
+version: 2.1
+
+jobs:
+  backend:
+    docker:
+      - image: cimg/openjdk:25.0
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - maven-v1-{{ checksum "pom.xml" }}
+            - maven-v1-
+      - run:
+          name: Verify backend
+          command: mvn -q clean verify
+      - save_cache:
+          key: maven-v1-{{ checksum "pom.xml" }}
+          paths:
+            - ~/.m2
+
+  frontend:
+    docker:
+      - image: cimg/node:24.3
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - frontend-v1-{{ checksum "frontend/package.json" }}
+            - frontend-v1-
+      - run:
+          name: Install frontend dependencies
+          command: cd frontend && npm install
+      - run:
+          name: Build frontend
+          command: cd frontend && npm run build
+      - save_cache:
+          key: frontend-v1-{{ checksum "frontend/package.json" }}
+          paths:
+            - frontend/node_modules
+
+workflows:
+  verify:
+    jobs:
+      - backend
+      - frontend

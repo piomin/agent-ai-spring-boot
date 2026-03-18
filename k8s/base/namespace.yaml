@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: agent-ai-spring-boot
+  labels:
+    app.kubernetes.io/name: agent-ai-spring-boot
+    app.kubernetes.io/part-of: person-platform
